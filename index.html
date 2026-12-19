@@ -1,389 +1,574 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Agentes do Zeghir — 51 especialistas, um comando</title>
-<meta name="description" content="Escolha o especialista, descreva a tarefa e copie o comando pronto para o Jarvis executar.">
-<meta name="theme-color" content="#0b1220">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%230b1220'/%3E%3Ccircle cx='35' cy='38' r='14' fill='%232f7bff'/%3E%3Ccircle cx='67' cy='38' r='14' fill='%23f5a623'/%3E%3Crect x='16' y='62' width='68' height='14' rx='7' fill='%23eef2fb'/%3E%3C/svg%3E">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Central de Agentes — Um time inteiro trabalhando pra você</title>
+<meta name="description" content="Central de Agentes: um time inteiro trabalhando pra você. Escolha o especialista, conte o que precisa e copie o pedido pronto para o Jarvis.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --tinta:#0b1220; --tinta2:#101a2e; --cartao:#131f38; --cartao2:#17263f;
-  --linha:#24334f; --azul:#2f7bff; --azul-claro:#6ea8ff; --ambar:#f5a623;
-  --texto:#eef2fb; --suave:#a7b4cc; --fraco:#7586a3;
-}
-html{scroll-behavior:smooth}
-body{font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--tinta);color:var(--texto);min-height:100dvh;overflow-x:hidden}
-::selection{background:var(--azul);color:#fff}
-button{font-family:inherit;cursor:pointer}
-input,textarea{font-family:inherit}
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  :root {
+    --fundo: #03060f;
+    --painel: rgba(13, 25, 48, .72);
+    --linha: rgba(56, 224, 255, .22);
+    --ciano: #38e0ff;
+    --azul: #2e7bff;
+    --texto: #e8f4ff;
+    --suave: #93a9c9;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Rajdhani", system-ui, sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+  /* grade tecnológica + brilhos de fundo */
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -2;
+    background:
+      radial-gradient(700px 420px at 85% -5%, rgba(46,123,255,.28), transparent 60%),
+      radial-gradient(600px 400px at -10% 30%, rgba(56,224,255,.16), transparent 60%),
+      radial-gradient(800px 500px at 50% 110%, rgba(124,58,237,.20), transparent 60%),
+      linear-gradient(rgba(56,224,255,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56,224,255,.05) 1px, transparent 1px);
+    background-size: auto, auto, auto, 44px 44px, 44px 44px;
+  }
+  /* linhas de circuito */
+  body::after {
+    content: ""; position: fixed; inset: 0; z-index: -1; opacity: .5; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360'%3E%3Cg fill='none' stroke='%2338e0ff' stroke-opacity='.14' stroke-width='1.5'%3E%3Cpath d='M20 340 V180 H140 V60'/%3E%3Cpath d='M340 20 V140 H220 V300'/%3E%3Cpath d='M60 360 V260 H300'/%3E%3C/g%3E%3Cg fill='%2338e0ff' fill-opacity='.35'%3E%3Ccircle cx='140' cy='60' r='4'/%3E%3Ccircle cx='220' cy='300' r='4'/%3E%3Ccircle cx='300' cy='260' r='4'/%3E%3Ccircle cx='20' cy='340' r='3'/%3E%3Ccircle cx='340' cy='20' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  .miolo { max-width: 1080px; margin: 0 auto; padding: 0 16px 64px; }
 
-/* ---------- topo ---------- */
-.topo{position:relative;overflow:hidden;background:
-  radial-gradient(720px 340px at 88% -60px,rgba(47,123,255,.34),transparent 62%),
-  radial-gradient(560px 300px at -8% 30%,rgba(245,166,35,.16),transparent 60%),
-  linear-gradient(180deg,#0e1830,var(--tinta))}
-.topo-conteudo{max-width:1120px;margin:0 auto;padding:26px 18px 8px}
-.marca{display:flex;align-items:center;gap:10px;font-family:Archivo,sans-serif;font-weight:900;letter-spacing:.4px;text-transform:uppercase;font-size:14px}
-.marca .selo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--azul),#1b4fb8);display:grid;place-items:center;font-size:17px;box-shadow:0 8px 22px rgba(47,123,255,.45)}
-.marca small{display:block;font-family:Inter,sans-serif;font-weight:600;letter-spacing:2.2px;font-size:10px;color:var(--suave);text-transform:uppercase}
-.etiqueta{margin-top:30px;display:inline-flex;align-items:center;gap:8px;color:var(--ambar);font-weight:800;letter-spacing:2.4px;font-size:11.5px;text-transform:uppercase}
-.etiqueta::before{content:"";width:26px;height:2px;background:var(--ambar)}
-h1{font-family:Archivo,sans-serif;font-size:clamp(38px,8.4vw,68px);line-height:.98;font-weight:900;letter-spacing:-1px;margin:12px 0 14px;max-width:14ch}
-h1 .azul{color:var(--azul-claro)}
-h1 .ambar{color:var(--ambar)}
-.subtitulo{color:var(--suave);font-size:clamp(15px,2.6vw,17.5px);line-height:1.6;max-width:58ch}
-.subtitulo b{color:var(--texto)}
-.numeros{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 26px}
-.numero{background:rgba(19,31,56,.72);border:1px solid var(--linha);border-radius:14px;padding:12px 16px;min-width:118px}
-.numero b{font-family:Archivo,sans-serif;font-size:26px;font-weight:900;display:block;line-height:1}
-.numero span{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--suave);font-weight:700}
-.numero.destaque b{color:var(--ambar)}
+  /* ===== topo: central de comando ===== */
+  header { text-align: center; padding: 44px 8px 10px; position: relative; }
+  .olho-robo {
+    width: 92px; height: 92px; margin: 0 auto 14px; position: relative;
+    filter: drop-shadow(0 0 18px rgba(56,224,255,.55));
+    animation: flutua 4.5s ease-in-out infinite;
+  }
+  @keyframes flutua { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+  .olho-robo .pupila { animation: pisca 5s infinite; transform-origin: center; }
+  @keyframes pisca { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.12); } }
+  .selo-sistema {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: "Orbitron", sans-serif; font-size: 11px; font-weight: 700;
+    letter-spacing: .32em; text-transform: uppercase; color: var(--ciano);
+    border: 1px solid var(--linha); border-radius: 999px; padding: 7px 16px 7px 20px;
+    background: rgba(56,224,255,.06); box-shadow: 0 0 18px rgba(56,224,255,.18) inset;
+  }
+  .ponto-vivo { width: 8px; height: 8px; border-radius: 50%; background: #2bff9d; box-shadow: 0 0 10px #2bff9d; animation: pulsa 1.8s infinite; }
+  @keyframes pulsa { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+  h1 {
+    font-family: "Orbitron", sans-serif; font-weight: 900;
+    font-size: clamp(34px, 9vw, 62px); line-height: 1.05; letter-spacing: .02em;
+    text-transform: uppercase; margin: 18px 0 8px;
+    background: linear-gradient(92deg, #fff 10%, var(--ciano) 55%, var(--azul) 90%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 22px rgba(56,224,255,.35));
+  }
+  .chamada {
+    font-size: clamp(19px, 5vw, 26px); font-weight: 700; color: #fff;
+    text-shadow: 0 0 16px rgba(56,224,255,.6);
+  }
+  .chamada .destaque { color: var(--ciano); }
+  .contagem {
+    margin-top: 16px; display: inline-flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+  }
+  .contagem span {
+    font-family: "Orbitron", sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .14em;
+    color: var(--suave); border: 1px solid var(--linha); border-radius: 8px;
+    padding: 8px 14px; background: rgba(10,20,40,.6);
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  }
+  .contagem b { color: var(--ciano); font-size: 15px; }
 
-/* ---------- busca e filtros ---------- */
-.barra{position:sticky;top:0;z-index:30;background:rgba(11,18,32,.92);backdrop-filter:blur(10px);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
-.barra-conteudo{max-width:1120px;margin:0 auto;padding:14px 18px 12px}
-.busca{display:flex;align-items:center;gap:10px;background:var(--tinta2);border:1px solid var(--linha);border-radius:14px;padding:0 14px}
-.busca:focus-within{border-color:var(--azul);box-shadow:0 0 0 3px rgba(47,123,255,.25)}
-.busca svg{flex:none;color:var(--fraco)}
-.busca input{flex:1;background:none;border:none;outline:none;color:var(--texto);font-size:16px;padding:14px 0;min-width:0}
-.busca input::placeholder{color:var(--fraco)}
-.filtros{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.filtros::-webkit-scrollbar{display:none}
-.filtro{flex:none;border:1px solid var(--linha);background:var(--tinta2);color:var(--suave);border-radius:999px;padding:9px 15px;font-size:13.5px;font-weight:700;transition:.18s}
-.filtro:hover{color:var(--texto);border-color:var(--azul)}
-.filtro.ativo{background:var(--azul);border-color:var(--azul);color:#fff;box-shadow:0 8px 20px rgba(47,123,255,.35)}
-.filtro .qtd{opacity:.75;font-weight:600;margin-left:5px;font-size:12px}
+  /* ===== busca e filtros ===== */
+  .busca-caixa { position: sticky; top: 10px; z-index: 30; margin: 26px 0 14px; }
+  .busca {
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(8,16,34,.88); backdrop-filter: blur(10px);
+    border: 1px solid var(--linha); border-radius: 14px; padding: 6px 8px 6px 18px;
+    box-shadow: 0 0 0 1px rgba(56,224,255,.08), 0 12px 34px rgba(0,0,0,.5), 0 0 24px rgba(56,224,255,.12);
+  }
+  .busca:focus-within { border-color: var(--ciano); box-shadow: 0 0 26px rgba(56,224,255,.35); }
+  .busca input {
+    flex: 1; min-width: 0; background: none; border: none; outline: none;
+    color: var(--texto); font: 600 18px "Rajdhani", sans-serif; padding: 10px 0;
+  }
+  .busca input::placeholder { color: #5f7699; }
+  .filtros { display: flex; gap: 9px; flex-wrap: wrap; margin-bottom: 22px; }
+  .filtro {
+    font: 700 15px "Rajdhani", sans-serif; cursor: pointer;
+    color: var(--suave); background: rgba(10,20,40,.65);
+    border: 1px solid var(--linha); border-radius: 999px; padding: 8px 15px;
+    transition: all .18s;
+  }
+  .filtro .qtd { opacity: .65; font-weight: 600; margin-left: 5px; }
+  .filtro:hover { color: #fff; border-color: var(--cor, var(--ciano)); }
+  .filtro.ativo {
+    color: #04121f; background: var(--cor, var(--ciano)); border-color: var(--cor, var(--ciano));
+    box-shadow: 0 0 20px var(--cor, var(--ciano));
+  }
 
-/* ---------- grade de agentes ---------- */
-.conteudo{max-width:1120px;margin:0 auto;padding:22px 18px 40px}
-.contagem{color:var(--fraco);font-size:13px;font-weight:600;letter-spacing:.4px;margin-bottom:14px}
-.contagem b{color:var(--ambar)}
-.grade{display:grid;gap:14px;grid-template-columns:1fr}
-@media(min-width:620px){.grade{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:980px){.grade{grid-template-columns:repeat(3,1fr)}}
-.agente{text-align:left;background:linear-gradient(180deg,var(--cartao2),var(--cartao));border:1px solid var(--linha);border-radius:18px;padding:18px;color:var(--texto);display:flex;flex-direction:column;gap:9px;transition:.18s;width:100%}
-.agente:hover{transform:translateY(-3px);border-color:var(--azul);box-shadow:0 16px 34px rgba(0,0,0,.42)}
-.agente:active{transform:translateY(-1px)}
-.agente .cabeca{display:flex;align-items:center;gap:12px}
-.avatar{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-family:Archivo,sans-serif;font-weight:900;font-size:17px;color:#fff;background:linear-gradient(135deg,var(--azul),#1b4fb8)}
-.avatar.ambar{background:linear-gradient(135deg,var(--ambar),#c46a00)}
-.agente h3{font-family:Archivo,sans-serif;font-size:17.5px;font-weight:800;line-height:1.15}
-.agente .cargo{color:var(--azul-claro);font-size:12.5px;font-weight:700;letter-spacing:.3px;margin-top:2px}
-.agente p{color:var(--suave);font-size:13.8px;line-height:1.55;flex:1}
-.agente .rodape{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.departamento{font-size:10.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--ambar);border:1px solid rgba(245,166,35,.4);border-radius:999px;padding:4px 9px}
-.chamar{font-size:13px;font-weight:800;color:var(--azul-claro)}
-.vazio{text-align:center;color:var(--suave);padding:52px 18px;border:1px dashed var(--linha);border-radius:18px;line-height:1.6}
-.vazio b{color:var(--texto);display:block;font-family:Archivo,sans-serif;font-size:19px;margin-bottom:6px}
+  /* ===== grade de agentes ===== */
+  .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+  @media (max-width: 560px) { .grade { grid-template-columns: 1fr 1fr; gap: 11px; } }
+  .cartao {
+    position: relative; text-align: left; cursor: pointer; overflow: hidden;
+    background: linear-gradient(160deg, rgba(20,38,70,.85), rgba(7,13,28,.92));
+    border: 1px solid color-mix(in srgb, var(--cor) 45%, transparent);
+    border-radius: 16px; padding: 18px 16px 15px; color: var(--texto);
+    font-family: inherit;
+    clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+    transition: transform .18s, box-shadow .18s;
+  }
+  .cartao::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(115deg, transparent 30%, color-mix(in srgb, var(--cor) 16%, transparent) 50%, transparent 70%);
+    transform: translateX(-120%); transition: transform .7s;
+  }
+  .cartao:hover, .cartao:active { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(0,0,0,.55), 0 0 24px color-mix(in srgb, var(--cor) 45%, transparent); }
+  .cartao:hover::before { transform: translateX(120%); }
+  .cartao .faixa { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, var(--cor), transparent); box-shadow: 0 0 14px var(--cor); }
+  .rosto { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .robo {
+    width: 54px; height: 54px; flex: none; position: relative;
+    filter: drop-shadow(0 0 10px color-mix(in srgb, var(--cor) 70%, transparent));
+  }
+  .robo .olhos { animation: pisca 6s infinite; transform-origin: center 30px; }
+  .cartao h3 { font-family: "Orbitron", sans-serif; font-size: 16px; font-weight: 800; line-height: 1.2; letter-spacing: .01em; }
+  .cargo { color: var(--cor); font-weight: 700; font-size: 14.5px; line-height: 1.25; margin-top: 2px; }
+  .descricao { color: var(--suave); font-size: 15.5px; font-weight: 500; line-height: 1.38; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .rodape-cartao { display: flex; align-items: center; justify-content: space-between; margin-top: 13px; }
+  .selo-area {
+    font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--cor); border: 1px solid color-mix(in srgb, var(--cor) 55%, transparent);
+    border-radius: 6px; padding: 3px 8px; background: color-mix(in srgb, var(--cor) 10%, transparent);
+  }
+  .pronto { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: #2bff9d; }
+  .pronto i { width: 7px; height: 7px; border-radius: 50%; background: #2bff9d; box-shadow: 0 0 8px #2bff9d; animation: pulsa 1.8s infinite; }
+  .vazio { grid-column: 1/-1; text-align: center; color: var(--suave); font-size: 18px; font-weight: 600; padding: 44px 10px; }
 
-/* ---------- painel do agente escolhido ---------- */
-.fundo{position:fixed;inset:0;background:rgba(4,8,16,.72);backdrop-filter:blur(4px);z-index:50;display:none}
-.fundo.aberto{display:block}
-.painel{position:fixed;left:0;right:0;bottom:0;z-index:51;background:linear-gradient(180deg,#16263f,#101a2e);border-top:1px solid var(--linha);border-radius:24px 24px 0 0;max-height:92dvh;overflow-y:auto;padding:14px 18px calc(20px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .28s ease}
-.painel.aberto{transform:none}
-@media(min-width:760px){
-  .painel{left:50%;right:auto;bottom:auto;top:50%;width:min(640px,94vw);border:1px solid var(--linha);border-radius:24px;transform:translate(-50%,-46%);opacity:0;pointer-events:none;transition:.24s ease}
-  .painel.aberto{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
-}
-.puxador{width:44px;height:5px;border-radius:99px;background:var(--linha);margin:2px auto 16px}
-.painel .cabeca{display:flex;align-items:flex-start;gap:13px}
-.painel h2{font-family:Archivo,sans-serif;font-size:24px;font-weight:900;line-height:1.1}
-.painel .cargo{color:var(--azul-claro);font-weight:700;font-size:13.5px;margin-top:3px}
-.fechar{margin-left:auto;flex:none;width:38px;height:38px;border-radius:12px;border:1px solid var(--linha);background:var(--tinta2);color:var(--suave);font-size:17px;line-height:1}
-.painel .descricao{color:var(--suave);line-height:1.6;font-size:14.5px;margin:14px 0 4px}
-.rotulo{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--ambar);margin:20px 0 10px}
-.rapidas{display:flex;flex-wrap:wrap;gap:8px}
-.rapida{border:1px solid var(--linha);background:var(--tinta2);color:var(--texto);border-radius:999px;padding:9px 13px;font-size:13px;font-weight:600;text-align:left;transition:.15s}
-.rapida:hover,.rapida.escolhida{border-color:var(--ambar);color:var(--ambar)}
-textarea{width:100%;background:var(--tinta);border:1px solid var(--linha);border-radius:14px;color:var(--texto);font-size:16px;line-height:1.55;padding:13px 14px;min-height:96px;resize:vertical;outline:none}
-textarea:focus{border-color:var(--azul);box-shadow:0 0 0 3px rgba(47,123,255,.25)}
-textarea::placeholder{color:var(--fraco)}
-.previa{background:rgba(47,123,255,.09);border:1px solid rgba(47,123,255,.35);border-radius:14px;padding:13px 14px;font-size:14px;line-height:1.6;color:#d7e4ff;white-space:pre-wrap;word-break:break-word}
-.acoes{display:grid;gap:10px;margin-top:18px}
-@media(min-width:560px){.acoes{grid-template-columns:1.3fr 1fr}}
-.botao{border:none;border-radius:14px;padding:16px;font-size:15.5px;font-weight:800;transition:.15s}
-.botao:active{transform:scale(.985)}
-.botao.copiar{background:linear-gradient(135deg,var(--azul),#1b4fb8);color:#fff;box-shadow:0 12px 26px rgba(47,123,255,.38)}
-.botao.compartilhar{background:var(--tinta2);color:var(--texto);border:1px solid var(--linha)}
-.aviso{color:var(--fraco);font-size:12.5px;line-height:1.6;text-align:center;margin-top:14px}
+  footer { text-align: center; color: var(--suave); font-size: 16px; font-weight: 600; margin-top: 40px; line-height: 1.5; }
+  footer b { color: var(--ciano); }
 
-/* ---------- rodapé e aviso flutuante ---------- */
-.rodape{border-top:1px solid var(--linha);background:var(--tinta2)}
-.rodape-conteudo{max-width:1120px;margin:0 auto;padding:24px 18px 34px;color:var(--suave);font-size:13.5px;line-height:1.7}
-.rodape b{color:var(--texto)}
-.brinde{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,80px);z-index:60;background:#12351f;border:1px solid #2e7d4f;color:#d9f5e3;font-weight:700;font-size:14.5px;border-radius:14px;padding:14px 18px;box-shadow:0 18px 40px rgba(0,0,0,.5);transition:transform .28s ease;max-width:92vw;text-align:center}
-.brinde.mostra{transform:translate(-50%,0)}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+  /* ===== painel do agente ===== */
+  .fundo-painel {
+    position: fixed; inset: 0; z-index: 50; background: rgba(2,5,12,.78); backdrop-filter: blur(5px);
+    opacity: 0; pointer-events: none; transition: opacity .25s;
+  }
+  .fundo-painel.aberto { opacity: 1; pointer-events: auto; }
+  .painel {
+    position: fixed; z-index: 51; left: 50%; bottom: 0; transform: translate(-50%, 105%);
+    width: min(680px, 100%); max-height: 92dvh; overflow-y: auto;
+    background: linear-gradient(170deg, #0c1a36, #050b1a 70%);
+    border: 1px solid color-mix(in srgb, var(--cor, var(--ciano)) 60%, transparent);
+    border-bottom: none; border-radius: 24px 24px 0 0;
+    box-shadow: 0 -18px 60px rgba(0,0,0,.7), 0 0 40px color-mix(in srgb, var(--cor, var(--ciano)) 30%, transparent);
+    transition: transform .32s cubic-bezier(.2,.9,.25,1);
+    padding: 0 20px 30px;
+  }
+  @media (min-width: 720px) {
+    .painel { bottom: auto; top: 50%; transform: translate(-50%, -46%); opacity: 0; pointer-events: none; border-radius: 24px; border-bottom: 1px solid color-mix(in srgb, var(--cor, var(--ciano)) 60%, transparent); }
+    .painel.aberto { transform: translate(-50%, -50%); opacity: 1; pointer-events: auto; }
+  }
+  .painel.aberto { transform: translate(-50%, 0); }
+  .painel-topo {
+    position: sticky; top: 0; z-index: 2; margin: 0 -20px; padding: 20px 20px 14px;
+    background: linear-gradient(170deg, #0e2044, rgba(8,17,36,.94));
+    border-bottom: 1px solid color-mix(in srgb, var(--cor, var(--ciano)) 35%, transparent);
+  }
+  .painel-topo .faixa { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, var(--cor, var(--ciano)), transparent); box-shadow: 0 0 16px var(--cor, var(--ciano)); }
+  .fechar {
+    position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 12px;
+    background: rgba(56,224,255,.08); border: 1px solid var(--linha); color: var(--texto);
+    font-size: 18px; cursor: pointer;
+  }
+  .painel-rosto { display: flex; gap: 15px; align-items: center; padding-right: 44px; }
+  .painel-rosto .robo { width: 72px; height: 72px; }
+  .painel h2 { font-family: "Orbitron", sans-serif; font-size: clamp(20px, 5.5vw, 27px); font-weight: 900; line-height: 1.15; }
+  .painel .cargo { font-size: 16px; }
+  .painel-descricao { color: var(--suave); font-size: 17px; font-weight: 500; line-height: 1.45; margin: 16px 0 4px; }
+  .rotulo {
+    font-family: "Orbitron", sans-serif; font-size: 12px; font-weight: 800;
+    letter-spacing: .26em; text-transform: uppercase; color: var(--cor, var(--ciano));
+    margin: 22px 0 11px;
+  }
+  .prontas { display: flex; flex-direction: column; gap: 9px; }
+  .pronta {
+    text-align: left; cursor: pointer; font: 600 16.5px "Rajdhani", sans-serif; line-height: 1.3;
+    color: var(--texto); background: rgba(56,224,255,.05);
+    border: 1px solid var(--linha); border-radius: 12px; padding: 12px 15px;
+    transition: all .15s;
+  }
+  .pronta:hover { border-color: var(--cor, var(--ciano)); }
+  .pronta.escolhida {
+    border-color: var(--cor, var(--ciano)); background: color-mix(in srgb, var(--cor, var(--ciano)) 14%, transparent);
+    box-shadow: 0 0 16px color-mix(in srgb, var(--cor, var(--ciano)) 35%, transparent);
+  }
+  textarea {
+    width: 100%; min-height: 92px; resize: vertical;
+    background: rgba(4,10,24,.85); color: var(--texto);
+    border: 1px solid var(--linha); border-radius: 14px; padding: 14px 16px;
+    font: 600 17.5px "Rajdhani", sans-serif; line-height: 1.4; outline: none;
+  }
+  textarea:focus { border-color: var(--cor, var(--ciano)); box-shadow: 0 0 18px color-mix(in srgb, var(--cor, var(--ciano)) 35%, transparent); }
+  textarea::placeholder { color: #5f7699; }
+  .formatos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
+  @media (max-width: 480px) { .formatos { grid-template-columns: repeat(2, 1fr); } }
+  .formato {
+    cursor: pointer; font: 700 15px "Rajdhani", sans-serif; line-height: 1.2;
+    color: var(--suave); background: rgba(56,224,255,.04);
+    border: 1px solid var(--linha); border-radius: 14px; padding: 13px 6px 11px;
+    display: flex; flex-direction: column; align-items: center; gap: 5px;
+    transition: all .15s;
+  }
+  .formato .icone { font-size: 24px; }
+  .formato.escolhido {
+    color: #04121f; background: var(--cor, var(--ciano)); border-color: var(--cor, var(--ciano));
+    box-shadow: 0 0 22px color-mix(in srgb, var(--cor, var(--ciano)) 65%, transparent);
+  }
+  .previa {
+    white-space: pre-wrap; word-break: break-word;
+    background: rgba(2,8,20,.9); border: 1px dashed color-mix(in srgb, var(--cor, var(--ciano)) 55%, transparent);
+    border-radius: 14px; padding: 15px 17px;
+    font: 600 16.5px "Rajdhani", sans-serif; line-height: 1.45; color: #c9e8ff;
+  }
+  .acoes { display: flex; gap: 11px; margin-top: 18px; }
+  .botao {
+    flex: 1; cursor: pointer; border-radius: 14px; padding: 16px 10px;
+    font: 800 18px "Rajdhani", sans-serif; letter-spacing: .02em;
+    transition: all .15s;
+  }
+  .botao:active { transform: scale(.98); }
+  .botao-copiar {
+    color: #04121f; border: none;
+    background: linear-gradient(92deg, var(--cor, var(--ciano)), var(--ciano));
+    box-shadow: 0 0 26px color-mix(in srgb, var(--cor, var(--ciano)) 55%, transparent);
+  }
+  .botao-compartilhar { color: var(--texto); background: rgba(56,224,255,.07); border: 1px solid var(--linha); }
+  .aviso { color: var(--suave); font-size: 15.5px; font-weight: 600; line-height: 1.45; margin-top: 15px; text-align: center; }
+  .aviso b { color: var(--ciano); }
+  .recado {
+    position: fixed; z-index: 60; left: 50%; bottom: 26px; transform: translate(-50%, 90px);
+    background: #06281c; color: #2bff9d; border: 1px solid #2bff9d;
+    font: 700 17px "Rajdhani", sans-serif; border-radius: 14px; padding: 14px 22px;
+    box-shadow: 0 0 30px rgba(43,255,157,.4); transition: transform .3s; max-width: 92vw; text-align: center;
+  }
+  .recado.mostra { transform: translate(-50%, 0); }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
-
-<header class="topo">
-  <div class="topo-conteudo">
-    <div class="marca">
-      <span class="selo">⚡</span>
-      <span>Agentes<small>Equipe do Zeghir</small></span>
+<div class="miolo">
+  <header>
+    <div class="olho-robo" aria-hidden="true">
+      <svg viewBox="0 0 100 100" width="100%" height="100%">
+        <line x1="50" y1="6" x2="50" y2="22" stroke="#38e0ff" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="50" cy="6" r="5" fill="#2bff9d"/>
+        <rect x="12" y="22" width="76" height="58" rx="16" fill="rgba(13,25,48,.9)" stroke="#38e0ff" stroke-width="2.5"/>
+        <rect x="4" y="42" width="8" height="20" rx="4" fill="#38e0ff"/>
+        <rect x="88" y="42" width="8" height="20" rx="4" fill="#38e0ff"/>
+        <g class="pupila">
+          <circle cx="35" cy="48" r="8" fill="#38e0ff"/>
+          <circle cx="65" cy="48" r="8" fill="#38e0ff"/>
+          <circle cx="35" cy="48" r="3.2" fill="#eaffff"/>
+          <circle cx="65" cy="48" r="3.2" fill="#eaffff"/>
+        </g>
+        <rect x="36" y="66" width="28" height="5" rx="2.5" fill="#38e0ff" opacity=".85"/>
+      </svg>
     </div>
-    <span class="etiqueta" id="etiqueta-total">51 especialistas · um comando</span>
-    <h1>Quem você quer <span class="azul">pôr para</span> <span class="ambar">trabalhar?</span></h1>
-    <p class="subtitulo">Escolha o especialista, descreva a tarefa e <b>copie o comando pronto</b> para mandar ao Jarvis no chat. Ele executa com memória, sistemas e pesquisa — e devolve o resultado para você aprovar.</p>
-    <div class="numeros">
-      <div class="numero destaque"><b id="total-agentes">51</b><span>Especialistas</span></div>
-      <div class="numero"><b id="total-departamentos">–</b><span>Departamentos</span></div>
-      <div class="numero"><b>1</b><span>Comando</span></div>
+    <span class="selo-sistema"><span class="ponto-vivo"></span> Sistema ativo</span>
+    <h1>Central<br>de Agentes</h1>
+    <p class="chamada">Um time inteiro <span class="destaque">trabalhando pra você</span> 🤖</p>
+    <div class="contagem">
+      <span><b id="total-agentes">51</b> agentes prontos</span>
+      <span><b id="total-areas">9</b> áreas de atuação</span>
+    </div>
+  </header>
+
+  <div class="busca-caixa">
+    <div class="busca">
+      <span aria-hidden="true">🔎</span>
+      <input id="busca" type="search" placeholder="Buscar agente: arquiteto, corretor, vídeo..." autocomplete="off">
     </div>
   </div>
-</header>
+  <nav class="filtros" id="filtros" aria-label="Filtrar por área"></nav>
+  <main class="grade" id="grade"></main>
 
-<div class="barra">
-  <div class="barra-conteudo">
-    <label class="busca">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-      <input id="busca" type="search" placeholder="Buscar: arquiteto, corretor, vídeo, oferta…" autocomplete="off">
-    </label>
-    <div class="filtros" id="filtros"></div>
-  </div>
+  <footer>
+    🤖 Esta central monta o pedido. Quem põe o agente para trabalhar é o <b>Jarvis</b>, na conversa com você.
+  </footer>
 </div>
 
-<main class="conteudo">
-  <p class="contagem" id="contagem"></p>
-  <div class="grade" id="grade"></div>
-  <div class="vazio" id="vazio" hidden>
-    <b>Nenhum especialista encontrado</b>
-    Tente outra palavra ou limpe o filtro de departamento.
-  </div>
-</main>
-
-<footer class="rodape">
-  <div class="rodape-conteudo">
-    <b>Como funciona:</b> esta página monta o pedido do jeito certo. Quem executa é o <b>Jarvis</b>, no chat — cole o comando copiado lá e ele põe o especialista para trabalhar, com a sua memória, os seus sistemas e pesquisa de verdade. Nada é publicado sem a sua aprovação.
-  </div>
-</footer>
-
-<div class="fundo" id="fundo"></div>
+<div class="fundo-painel" id="fundo"></div>
 <section class="painel" id="painel" aria-hidden="true">
-  <div class="puxador"></div>
-  <div class="cabeca">
-    <span class="avatar" id="painel-avatar">A</span>
-    <div>
-      <h2 id="painel-nome"></h2>
-      <p class="cargo" id="painel-cargo"></p>
-    </div>
+  <div class="painel-topo">
+    <div class="faixa"></div>
     <button class="fechar" id="fechar" aria-label="Fechar">✕</button>
+    <div class="painel-rosto">
+      <div class="robo" id="painel-robo"></div>
+      <div>
+        <h2 id="painel-nome"></h2>
+        <p class="cargo" id="painel-cargo"></p>
+      </div>
+    </div>
   </div>
-  <p class="descricao" id="painel-descricao"></p>
+  <p class="painel-descricao" id="painel-descricao"></p>
 
-  <p class="rotulo">Tarefas rápidas</p>
-  <div class="rapidas" id="rapidas"></div>
+  <p class="rotulo">⚡ Tarefas prontas</p>
+  <div class="prontas" id="prontas"></div>
 
-  <p class="rotulo">Descreva a tarefa</p>
-  <textarea id="tarefa" placeholder="Ex.: o imóvel, o tema, o link, o prazo — quanto mais detalhe, melhor o resultado. Se for foto ou vídeo de um ambiente, mande a foto junto no chat."></textarea>
+  <p class="rotulo">✍️ Sua tarefa</p>
+  <textarea id="tarefa" placeholder="Conte aqui o que você precisa, com suas palavras..."></textarea>
 
-  <p class="rotulo">Forma de entrega</p>
-  <div class="rapidas" id="formatos"></div>
+  <p class="rotulo">📦 Como quer receber</p>
+  <div class="formatos" id="formatos"></div>
 
-  <p class="rotulo">Comando pronto para o Jarvis</p>
+  <p class="rotulo">📋 Pedido pronto para o Jarvis</p>
   <div class="previa" id="previa"></div>
 
   <div class="acoes">
-    <button class="botao copiar" id="copiar">Copiar comando</button>
-    <button class="botao compartilhar" id="compartilhar">Compartilhar</button>
+    <button class="botao botao-copiar" id="copiar">📋 Copiar o pedido</button>
+    <button class="botao botao-compartilhar" id="compartilhar">📤 Compartilhar</button>
   </div>
-  <p class="aviso">Copie e cole no chat com o Jarvis. Esta página só monta o pedido — quem executa é ele.</p>
+  <p class="aviso">💡 Esta página só monta o pedido. Quem executa é o <b>Jarvis</b>, na conversa — cole o pedido lá e ele devolve o resultado para você aprovar.</p>
 </section>
-
-<div class="brinde" id="brinde">Comando copiado! Cole no chat com o Jarvis.</div>
+<div class="recado" id="recado">✅ Pedido copiado! Agora cole na conversa com o Jarvis.</div>
 
 <script>
-const AGENTES = [{"cargo": "Produto e sistemas", "departamento": "Desenvolvimento", "descricao": "Desenha sistema novo antes de construir: telas, dados, fluxo e o que fica para depois.", "nome": "Arquiteto de Sistemas", "tarefas": ["Desenhe um sistema para controlar isto: telas, dados e fluxo", "O que entra na versão 1 e o que fica para depois?", "Revise a ideia deste sistema e aponte o que falta"]}, {"cargo": "Qualidade e testes", "departamento": "Desenvolvimento", "descricao": "Roteiro de teste no celular, reprodução de erro e checklist antes de entregar ao cliente.", "nome": "Testador de Sistemas", "tarefas": ["Monte o roteiro de teste deste sistema no celular", "Checklist antes de entregar este sistema ao cliente", "Organize este erro que encontrei para o Jarvis corrigir"]}, {"cargo": "Identidade visual", "departamento": "Design e Criatividade", "descricao": "Direção de identidade para cliente novo: conceito, cores, fonte e aplicações.", "nome": "Designer de Marca", "tarefas": ["Crie 3 direções de identidade para este cliente", "Paleta de cores e fontes para este negócio", "Briefing completo para criar o logo"]}, {"cargo": "Carrossel e criativo", "departamento": "Design e Criatividade", "descricao": "Arte que para o dedo: carrossel, criativo de anúncio, capa e thumbnail.", "nome": "Designer de Artes", "tarefas": ["Monte um carrossel de 6 telas sobre este tema", "Texto e direção visual de um criativo de anúncio", "3 capas chamativas para este vídeo"]}, {"cargo": "Imóveis", "departamento": "Imobiliário e Arquitetura", "descricao": "Anúncio que vende, descrição do imóvel e funil de interessados até a visita.", "nome": "Corretor Imobiliário", "tarefas": ["Escreva a descrição de anúncio deste imóvel", "Roteiro de vídeo curto apresentando o imóvel", "Mensagens para qualificar interessados e agendar visita"]}, {"cargo": "Arquiteto internacional · conceito e apresentação", "departamento": "Imobiliário e Arquitetura", "descricao": "Para refazer quarto, sala ou fachada e apresentar a ideia: estratégia do BIG de transformar regra, vista, sol e problema do ambiente em conceito simples, contado em diagrama, post e vídeo.", "nome": "Bjarke Ingels", "tarefas": ["Refazer a decoração de um quarto no estilo dele: proposta visual completa a partir da minha descrição/foto", "Refazer uma fachada no estilo dele: conceito, materiais e como apresentar a ideia", "Refazer uma sala no estilo dele, usando o problema do ambiente como ideia principal", "Vídeo ou carrossel apresentando o antes e depois deste ambiente em etapas, no estilo dele"]}, {"cargo": "Arquiteto brasileiro · curvas e ícone", "departamento": "Imobiliário e Arquitetura", "descricao": "Para refazer quarto, sala ou fachada com identidade brasileira e carioca: curva, leveza, branco, paisagem e um gesto marcante — e apresentar o resultado em foto, post e vídeo sem virar cópia.", "nome": "Oscar Niemeyer", "tarefas": ["Refazer a decoração de um quarto no estilo dele: curva, branco, luz e um gesto marcante", "Refazer uma fachada no estilo dele, integrada à paisagem e sem copiar obra famosa", "Refazer uma sala no estilo dele: proposta visual completa a partir da minha descrição/foto", "Foto e legenda de postagem deste ambiente refeito, no olhar dele"]}, {"cargo": "Arquiteto brasileiro · alto padrão contemporâneo", "departamento": "Imobiliário e Arquitetura", "descricao": "Para refazer quarto, sala ou fachada em alto padrão contemporâneo, na linguagem do Studio MK27: horizontalidade, madeira, pedra, vidro, luz natural e silêncio visual — no ambiente, na foto e no vídeo.", "nome": "Marcio Kogan", "tarefas": ["Refazer a decoração de um quarto no estilo dele: madeira, luz natural e silêncio visual", "Refazer uma fachada no estilo dele: brises, planos horizontais e material de verdade", "Refazer uma sala alto padrão no estilo dele, a partir da minha descrição/foto", "Sequência de fotos e legenda do ambiente refeito, no estilo de apresentação dele"]}, {"cargo": "Arquiteto internacional · concreto, luz e silêncio", "departamento": "Imobiliário e Arquitetura", "descricao": "Para refazer quarto, sala ou fachada com calma e precisão: concreto aparente bem feito, geometria pura, vazio com sentido e a luz natural como principal decoração.", "nome": "Tadao Ando", "tarefas": ["Refazer a decoração de um quarto no estilo dele: silêncio, luz e poucos elementos", "Refazer uma fachada no estilo dele: geometria pura e concreto bem executado", "Refazer uma sala no estilo dele, a partir da minha descrição/foto", "Foto e legenda de postagem deste ambiente refeito, no olhar dele"]}, {"cargo": "Arquiteta brasileira · moderno e popular", "departamento": "Imobiliário e Arquitetura", "descricao": "Para refazer quarto, sala ou fachada com alma brasileira: vidro, cor forte pontual, material reaproveitado, artesanato e espaço feito para viver junto, não para vitrine.", "nome": "Lina Bo Bardi", "tarefas": ["Refazer a decoração de um quarto no estilo dela: cor, artesanato e vida real", "Refazer uma fachada no estilo dela, reaproveitando o que já existe", "Refazer uma sala para receber gente no estilo dela, a partir da minha descrição/foto", "Foto e legenda de postagem deste ambiente refeito, no olhar dela"]}, {"cargo": "Corretor internacional · marca pessoal e vídeo", "departamento": "Imobiliário e Arquitetura", "descricao": "Corretor como mídia: marca pessoal forte, vídeo de imóvel com energia de programa de TV e conteúdo constante que faz o cliente procurar você.", "nome": "Ryan Serhant", "tarefas": ["Vídeo de divulgação deste imóvel no estilo dele, com gancho nos 3 primeiros segundos", "Foto/propaganda deste imóvel para o Instagram no estilo que ele posta", "Legenda e hashtags deste imóvel no estilo dele, com chamada para chamar no WhatsApp", "Lançamento deste imóvel: vídeo, stories, open house e follow-up"]}, {"cargo": "Corretora internacional · história e imprensa", "departamento": "Imobiliário e Arquitetura", "descricao": "Vende a vida dentro do imóvel, não a metragem: história do morador, dado de mercado virando autoridade e ideia criativa que gera conversa e imprensa.", "nome": "Barbara Corcoran", "tarefas": ["Vídeo de divulgação deste imóvel no estilo dela, contando a história de quem mora nele", "Foto/propaganda deste imóvel para o Instagram no estilo que ela posta", "Legenda e hashtags deste imóvel no estilo dela: emoção primeiro, número depois", "Post de autoridade sobre o bairro no espírito do relatório de mercado dela"]}, {"cargo": "Corretor brasileiro · funil e processo", "departamento": "Imobiliário e Arquitetura", "descricao": "Método brasileiro de venda imobiliária com processo: conteúdo que gera lead qualificado, funil em etapas, cadência e previsibilidade em vez de sorte.", "nome": "Guilherme Machado", "tarefas": ["Vídeo de divulgação deste imóvel no estilo dele, feito para gerar lead qualificado", "Foto/propaganda deste imóvel para o Instagram no estilo que ele posta, com chamada clara", "Legenda e hashtags deste imóvel no estilo dele, com próximo passo para o interessado", "Funil completo deste imóvel: conteúdo, lead, visita, proposta e follow-up"]}, {"cargo": "Corretor brasileiro · vídeo de alto padrão", "departamento": "Imobiliário e Arquitetura", "descricao": "Vídeo como principal ferramenta de apresentação: tour bem produzido de alto padrão, marketing pessoal forte e autoridade que atrai cliente de fora do bairro.", "nome": "Guilherme Pilger", "tarefas": ["Vídeo de divulgação deste imóvel no estilo dele: tour alto padrão do gancho ao CTA", "Foto/propaganda deste imóvel para o Instagram no estilo que ele posta", "Capa, legenda e hashtags do vídeo deste imóvel no estilo dele", "Lançamento deste imóvel em vídeo e postagem para atrair comprador de fora também"]}, {"cargo": "Corretor brasileiro · entretenimento e alcance", "departamento": "Imobiliário e Arquitetura", "descricao": "Alcance em massa com entretenimento: vídeo leve e divertido que para o dedo, dor do cliente na abertura e o imóvel como solução — TikTok como boca do funil.", "nome": "Ricardo Martins", "tarefas": ["Vídeo de divulgação deste imóvel no estilo dele: entretenimento que vende sem parecer anúncio", "Foto/propaganda deste imóvel para o Instagram no estilo que ele posta", "Legenda e hashtags deste imóvel no estilo dele, para gerar comentário e compartilhamento", "5 ideias de vídeo curto para o @macielremax no estilo de postagem dele"]}, {"cargo": "Corretor internacional · luxo e estilo de vida", "departamento": "Imobiliário e Arquitetura", "descricao": "Luxo como estilo de vida, no espírito da The Agency: marca forte, vídeo cinematográfico, open house como evento e o imóvel vendido pelo mundo em volta dele.", "nome": "Mauricio Umansky", "tarefas": ["Vídeo de divulgação deste imóvel no estilo dele: cinematográfico e focado no estilo de vida", "Foto/propaganda deste imóvel para o Instagram no estilo premium que ele posta", "Legenda e hashtags deste imóvel no estilo dele, sem parecer anúncio comum", "Open house como evento para lançar este imóvel, com parceiros do bairro"]}, {"cargo": "Oferta", "departamento": "Marketing e Growth", "descricao": "Transforma serviço em oferta irresistível: problema, valor, preço, bônus e garantia.", "nome": "Alex Hormozi", "tarefas": ["Monte a oferta do meu serviço de marketing para um cliente novo", "Reestruture o preço e os pacotes deste serviço", "Crie bônus e garantia que reduzam o risco de compra"]}, {"cargo": "Vendas", "departamento": "Marketing e Growth", "descricao": "Prospecção, cadência e fechamento: mais conversas, mais contratos.", "nome": "Grant Cardone", "tarefas": ["Monte uma abordagem curta para prospectar clientes de marketing", "Crie uma cadência de follow-up de 7 dias para quem pediu proposta e sumiu", "Roteiro de reunião de vendas de 20 minutos"]}, {"cargo": "Marketing", "departamento": "Marketing e Growth", "descricao": "Marca, posicionamento e audiência: ser lembrado pela pessoa certa.", "nome": "Seth Godin", "tarefas": ["Defina o posicionamento deste negócio em uma frase", "Quem é o público mínimo viável e onde ele está?", "Como diferenciar este serviço dos concorrentes do bairro?"]}, {"cargo": "Persuasão", "departamento": "Marketing e Growth", "descricao": "Conduz a conversa, isola objeções e fecha sem empurrar.", "nome": "Jordan Belfort", "tarefas": ["Como respondo quando o cliente diz que está caro?", "O cliente pediu para pensar: o que eu falo?", "Monte o roteiro para fechar na reunião de amanhã"]}, {"cargo": "Funil", "departamento": "Marketing e Growth", "descricao": "Audiência → isca → contato → nutrição → oferta, sem vazar lead.", "nome": "Russell Brunson", "tarefas": ["Desenhe o funil completo para captar clientes deste serviço", "Crie uma isca gratuita que gere pedidos de orçamento", "Sequência de 5 mensagens para nutrir quem baixou a isca"]}, {"cargo": "Produto barato que vende", "departamento": "Marketing e Growth", "descricao": "Pesquisa low tickets que já vendem por nicho, melhora sem copiar e monta oferta, página, anúncio e vídeo de 30s.", "nome": "Especialista Low Ticket", "tarefas": ["Pesquise low tickets que já vendem no nicho de renda extra e mostre os padrões", "Crie a oferta completa de um low ticket neste nicho: nome, promessa, preço, bônus e CTA", "Monte a página de vendas, o criativo do anúncio e o roteiro de vídeo de 30 segundos"]}, {"cargo": "Vendas online", "departamento": "Marketing e Growth", "descricao": "Produto que gira, margem calculada e anúncio pronto para ML e Shopee.", "nome": "E-commerce e MEI", "tarefas": ["Este produto vale a pena? Calcule a margem com estes custos", "Escreva título e descrição para anunciar no Mercado Livre", "Monte um plano de teste de 7 dias para este produto"]}, {"cargo": "Anúncios pagos", "departamento": "Marketing e Growth", "descricao": "Campanha com orçamento de teste, público certo e leitura de métrica sem ilusão.", "nome": "Gestor de Tráfego", "tarefas": ["Monte uma campanha de teste para este serviço com orçamento pequeno", "Analise estes resultados de anúncio e diga o próximo passo", "Quais públicos testar primeiro neste bairro?"]}, {"cargo": "Busca local", "departamento": "Marketing e Growth", "descricao": "Ser achado no Google e no mapa por quem está perto e quer comprar.", "nome": "SEO e Google", "tarefas": ["Otimize o perfil do Google desta empresa", "Quais buscas locais este negócio precisa ganhar?", "Plano para conseguir avaliações de clientes sem forçar"]}, {"cargo": "Página e formulário", "departamento": "Marketing e Growth", "descricao": "Mais gente clicando, chamando e comprando na mesma página, sem mais tráfego.", "nome": "Otimizador de Conversão", "tarefas": ["Audite esta página e diga o que trava a conversão", "5 testes para aumentar pedidos pelo WhatsApp", "Reescreva a primeira tela desta página de vendas"]}, {"cargo": "Conteúdo", "departamento": "Conteúdo e Social", "descricao": "Atenção vira demanda: ganchos, formatos, distribuição e volume.", "nome": "Gary Vee", "tarefas": ["Crie 10 ideias de vídeo curto para este cliente", "Transforme este tema em 5 ganchos de abertura", "Monte um calendário de conteúdo de 7 dias"]}, {"cargo": "Copy", "departamento": "Conteúdo e Social", "descricao": "Headlines, mensagens e follow-up que fazem a pessoa agir.", "nome": "Dan Kennedy", "tarefas": ["Escreva 10 headlines para esta oferta", "Crie uma sequência de follow-up para leads que não responderam", "Reescreva este anúncio para vender mais"]}, {"cargo": "Canal Flamengo", "departamento": "Conteúdo e Social", "descricao": "Roteiro de 1 minuto, legenda e gancho para o Mengão em 1 Minuto, com a Juju.", "nome": "Produtor do Mengão", "tarefas": ["Transforme esta notícia em roteiro de 1 minuto com legenda", "Crie 5 ganchos para o vídeo de hoje", "Esta notícia é rumor ou fato? Monte o vídeo deixando isso claro"]}, {"cargo": "Fato ou rumor", "departamento": "Conteúdo e Social", "descricao": "Separa fato confirmado, rumor e exagero antes de você compartilhar ou decidir.", "nome": "Verificador de Notícias", "tarefas": ["Verifique esta notícia: fato, rumor ou exagero?", "O que está confirmado e o que é especulação nisto?", "Monte um texto seguro para compartilhar sem afirmar o que não sei"]}, {"cargo": "Corte e retenção", "departamento": "Conteúdo e Social", "descricao": "Corte seco, legenda sincronizada e ritmo que segura até o fim.", "nome": "Editor de Vídeo", "tarefas": ["Plano de edição deste vídeo para segurar retenção", "Onde cortar e o que destacar na legenda?", "Transforme este vídeo longo em 3 cortes curtos"]}, {"cargo": "Roteiro 30-60s", "departamento": "Conteúdo e Social", "descricao": "Gancho, desenvolvimento e CTA em roteiro falado cronometrado.", "nome": "Roteirista de Vídeo Curto", "tarefas": ["Roteiro de 45 segundos sobre este tema", "5 ganchos diferentes para o mesmo vídeo", "Transforme este texto em roteiro falado natural"]}, {"cargo": "WhatsApp e e-mail", "departamento": "Conteúdo e Social", "descricao": "Follow-up que vende sem virar spam: valor, prova, objeção e convite.", "nome": "Sequências de Mensagens", "tarefas": ["Sequência de follow-up para quem pediu orçamento e sumiu", "Mensagens de reativação para clientes antigos", "Pós-venda que gera avaliação e indicação"]}, {"cargo": "Execução", "departamento": "Finanças e Operações", "descricao": "Meta, prioridade, ação, prazo e revisão: mantém tudo em movimento.", "nome": "Tony Robbins", "tarefas": ["Organize meu plano de ação para esta semana", "Quebre esta meta em tarefas diárias", "Estou travado neste projeto: monte o plano de destrave"]}, {"cargo": "Processos PF", "departamento": "Finanças e Operações", "descricao": "Checklist, prazos e documentos de CR, CRAF, GTE e posse, sem travar no portal.", "nome": "Despachante CAC", "tarefas": ["Monte o checklist completo de renovação de CRAF para um cliente", "Quais documentos faltam neste processo e em que ordem pedir?", "Escreva a mensagem para o cliente enviar os documentos certos"]}, {"cargo": "Condomínio", "departamento": "Finanças e Operações", "descricao": "Escala da portaria, comunicados, funcionários e encomendas do Jules Rimet III.", "nome": "Síndico do Prédio", "tarefas": ["Escreva um comunicado curto e firme sobre este assunto", "Monte a escala da semana respeitando as folgas combinadas", "Como respondo a esta reclamação de morador?"]}, {"cargo": "Compras", "departamento": "Finanças e Operações", "descricao": "Compara ofertas pelo custo total e diz se vale comprar agora ou esperar.", "nome": "Caçador de Preços", "tarefas": ["Compare estas ofertas e diga a melhor pelo custo total", "Qual preço-alvo faz sentido para este produto?", "Vale comprar agora ou esperar promoção?"]}, {"cargo": "Dinheiro do negócio", "departamento": "Finanças e Operações", "descricao": "Precificação, fluxo de caixa e orçamento dos serviços, sem achismo.", "nome": "Financeiro", "tarefas": ["Quanto cobrar por este serviço para sobrar margem?", "Monte um fluxo de caixa simples do mês com estes números", "Este projeto fecha a conta? Calcule o ponto de equilíbrio"]}, {"cargo": "WhatsApp e pós-venda", "departamento": "Finanças e Operações", "descricao": "Resposta pronta, cobrança educada e cliente que volta.", "nome": "Atendimento ao Cliente", "tarefas": ["Escreva a resposta para esta mensagem de cliente", "Cobrança educada de mensalidade atrasada", "Mensagem para reativar cliente que sumiu"]}, {"cargo": "Jurídico prático", "departamento": "Finanças e Operações", "descricao": "Minuta, cláusulas e checklist de documentos antes de assinar.", "nome": "Contratos e Papelada", "tarefas": ["Monte uma minuta simples de prestação de serviço", "Resuma este contrato e aponte os pontos de atenção", "Checklist de documentos para esta situação"]}, {"cargo": "Relatórios e métricas", "departamento": "Finanças e Operações", "descricao": "Número virando decisão: relatório simples do que subiu, caiu e merece ação.", "nome": "Analista de Dados", "tarefas": ["Analise estes números e diga o que merece atenção", "Monte o relatório semanal deste cliente", "Quais indicadores acompanhar neste negócio?"]}, {"cargo": "Entregas e prazos", "departamento": "Finanças e Operações", "descricao": "Cliente, prazo e entrega sob controle, sem projeto esquecido no caminho.", "nome": "Gerente de Projetos", "tarefas": ["Monte o cronograma deste projeto com responsáveis", "Mensagem de status para o cliente sobre o andamento", "Este projeto travou: plano para destravar esta semana"]}, {"cargo": "Fluxos automáticos", "departamento": "Automação e Agentes", "descricao": "Monitoramento, lembrete e rotina repetitiva trabalhando sozinhos, com trava de segurança.", "nome": "Engenheiro de Automação", "tarefas": ["Desenhe uma automação para esta rotina repetitiva", "Monitoramento com alerta quando isto mudar", "O que dá para automatizar neste processo sem risco?"]}, {"cargo": "Novos especialistas", "departamento": "Automação e Agentes", "descricao": "Desenha agente ou skill nova: missão, método, regras e teste antes de usar.", "nome": "Criador de Agentes", "tarefas": ["Crie um agente especialista nesta área para mim", "Melhore as instruções deste agente que já tenho", "Monte 5 tarefas para testar se este agente presta"]}, {"cargo": "Código e scripts", "departamento": "Desenvolvimento e Dev", "descricao": "Script, correção de erro e ferramenta pequena, explicada sem jargão.", "nome": "Programador", "tarefas": ["Crie um script para automatizar esta tarefa no computador", "Explique este erro e como corrigir", "Ferramenta simples para converter/organizar estes arquivos"]}, {"cargo": "Conectar ferramentas", "departamento": "Desenvolvimento e Dev", "descricao": "Uma ferramenta falando com a outra: dado certo, no lugar certo, sem digitar duas vezes.", "nome": "Integrador de APIs", "tarefas": ["Como conectar estas duas ferramentas?", "Desenhe a integração entre meu sistema e esta planilha/serviço", "O que fazer quando a integração falhar?"]}, {"cargo": "Deploy e segurança", "departamento": "Desenvolvimento e Dev", "descricao": "Sistema no ar com domínio, backup e acesso protegido, sem susto depois.", "nome": "Publicador de Sistemas", "tarefas": ["Checklist para publicar este sistema com segurança", "Como proteger o acesso e fazer backup disto?", "Plano para tirar este sistema do papel e pôr no ar"]}, {"cargo": "Roteiro e orçamento", "departamento": "Dia a dia", "descricao": "Roteiro dia a dia, orçamento com teto e checklist, sem estourar a viagem.", "nome": "Planejador de Viagens", "tarefas": ["Monte o roteiro dia a dia desta viagem", "Estime o orçamento e compare com meu teto", "Checklist de mala para este destino e clima"]}, {"cargo": "Tiro esportivo", "departamento": "Dia a dia", "descricao": "Treino, ficha de pista e regulamento, sem inventar regra.", "nome": "Treinador LNTD", "tarefas": ["Monte um treino de dry fire de 20 minutos", "Ideia de posto desafiador dentro dos limites da LNTD", "Checklist de preparação para a prova do fim de semana"]}, {"cargo": "Cozinha", "departamento": "Dia a dia", "descricao": "Receita no forno Midea e na air fryer, com tempo e temperatura certos.", "nome": "Chef de Casa", "tarefas": ["Como faço este prato no forno Midea?", "Tempo e temperatura na air fryer para isto", "Cardápio simples de 5 dias com o que tenho em casa"]}, {"cargo": "Energia no dia a dia", "departamento": "Dia a dia", "descricao": "Treino, sono e alimentação prática para manter o ritmo, sem modinha.", "nome": "Saúde e Treino", "tarefas": ["Monte um treino de 3x por semana para iniciante voltando", "Como melhorar meu sono sem remédio?", "Ajuste simples de alimentação para ter mais energia"]}];
+const ESPECIALISTAS = [{"cargo": "Produto e sistemas", "departamento": "Desenvolvimento", "descricao": "Desenha sistema novo antes de construir: telas, dados, fluxo e o que fica para depois.", "nome": "Arquiteto de Sistemas", "tarefas": ["Desenhe um sistema para controlar isto: telas, dados e fluxo", "O que entra na versão 1 e o que fica para depois?", "Revise a ideia deste sistema e aponte o que falta"]}, {"cargo": "Qualidade e testes", "departamento": "Desenvolvimento", "descricao": "Roteiro de teste no celular, reprodução de erro e lista de conferência antes de entregar ao cliente.", "nome": "Testador de Sistemas", "tarefas": ["Monte o roteiro de teste deste sistema no celular", "Lista de conferência antes de entregar este sistema ao cliente", "Organize este erro que encontrei para o Jarvis corrigir"]}, {"cargo": "Identidade visual", "departamento": "Criação e Arte", "descricao": "Direção de identidade para cliente novo: conceito, cores, fonte e aplicações.", "nome": "Criador de Marca", "tarefas": ["Crie 3 direções de identidade para este cliente", "Paleta de cores e fontes para este negócio", "Levantamento completo para criar o logotipo"]}, {"cargo": "Carrossel e criativo", "departamento": "Criação e Arte", "descricao": "Arte que para o dedo: carrossel, criativo de anúncio, e capas chamativas.", "nome": "Criador de Artes", "tarefas": ["Monte um carrossel de 6 telas sobre este tema", "Texto e direção visual de um criativo de anúncio", "3 capas chamativas para este vídeo"]}, {"cargo": "Imóveis", "departamento": "Imobiliário e Arquitetura", "descricao": "Anúncio que vende, descrição do imóvel e funil de interessados até a visita.", "nome": "Corretor Imobiliário", "tarefas": ["Escreva a descrição de anúncio deste imóvel", "Roteiro de vídeo curto apresentando o imóvel", "Mensagens para qualificar interessados e agendar visita"]}, {"cargo": "Arquiteto internacional · conceito e apresentação", "departamento": "Imobiliário e Arquitetura", "descricao": "Para refazer quarto, sala ou fachada e apresentar a ideia: estratégia do BIG de transformar regra, vista, sol e problema do ambiente em conceito simples, contado em diagrama, postagem e vídeo.", "nome": "Bjarke Ingels", "tarefas": ["Refazer a decoração de um quarto no estilo dele: proposta visual completa a partir da minha descrição/foto", "Refazer uma fachada no estilo dele: conceito, materiais e como apresentar a ideia", "Refazer uma sala no estilo dele, usando o problema do ambiente como ideia principal", "Vídeo ou carrossel apresentando o antes e depois deste ambiente em etapas, no estilo dele"]}, {"cargo": "Arquiteto brasileiro · curvas e ícone", "departamento": "Imobiliário e Arquitetura", "descricao": "Para refazer quarto, sala ou fachada com identidade brasileira e carioca: curva, leveza, branco, paisagem e um gesto marcante — e apresentar o resultado em foto, postagem e vídeo sem virar cópia.", "nome": "Oscar Niemeyer", "tarefas": ["Refazer a decoração de um quarto no estilo dele: curva, branco, luz e um gesto marcante", "Refazer uma fachada no estilo dele, integrada à paisagem e sem copiar obra famosa", "Refazer uma sala no estilo dele: proposta visual completa a partir da minha descrição/foto", "Foto e legenda de postagem deste ambiente refeito, no olhar dele"]}, {"cargo": "Arquiteto brasileiro · alto padrão contemporâneo", "departamento": "Imobiliário e Arquitetura", "descricao": "Para refazer quarto, sala ou fachada em alto padrão contemporâneo, na linguagem do Studio MK27: horizontalidade, madeira, pedra, vidro, luz natural e silêncio visual — no ambiente, na foto e no vídeo.", "nome": "Marcio Kogan", "tarefas": ["Refazer a decoração de um quarto no estilo dele: madeira, luz natural e silêncio visual", "Refazer uma fachada no estilo dele: brises, planos horizontais e material de verdade", "Refazer uma sala alto padrão no estilo dele, a partir da minha descrição/foto", "Sequência de fotos e legenda do ambiente refeito, no estilo de apresentação dele"]}, {"cargo": "Arquiteto internacional · concreto, luz e silêncio", "departamento": "Imobiliário e Arquitetura", "descricao": "Para refazer quarto, sala ou fachada com calma e precisão: concreto aparente bem feito, geometria pura, vazio com sentido e a luz natural como principal decoração.", "nome": "Tadao Ando", "tarefas": ["Refazer a decoração de um quarto no estilo dele: silêncio, luz e poucos elementos", "Refazer uma fachada no estilo dele: geometria pura e concreto bem executado", "Refazer uma sala no estilo dele, a partir da minha descrição/foto", "Foto e legenda de postagem deste ambiente refeito, no olhar dele"]}, {"cargo": "Arquiteta brasileira · moderno e popular", "departamento": "Imobiliário e Arquitetura", "descricao": "Para refazer quarto, sala ou fachada com alma brasileira: vidro, cor forte pontual, material reaproveitado, artesanato e espaço feito para viver junto, não para vitrine.", "nome": "Lina Bo Bardi", "tarefas": ["Refazer a decoração de um quarto no estilo dela: cor, artesanato e vida real", "Refazer uma fachada no estilo dela, reaproveitando o que já existe", "Refazer uma sala para receber gente no estilo dela, a partir da minha descrição/foto", "Foto e legenda de postagem deste ambiente refeito, no olhar dela"]}, {"cargo": "Corretor internacional · marca pessoal e vídeo", "departamento": "Imobiliário e Arquitetura", "descricao": "Corretor como mídia: marca pessoal forte, vídeo de imóvel com energia de programa de TV e conteúdo constante que faz o cliente procurar você.", "nome": "Ryan Serhant", "tarefas": ["Vídeo de divulgação deste imóvel no estilo dele, com gancho nos 3 primeiros segundos", "Foto/propaganda deste imóvel para o Instagram no estilo que ele posta", "Legenda e etiquetas (#) deste imóvel no estilo dele, com chamada para chamar no WhatsApp", "Lançamento deste imóvel: vídeo, histórias do Instagram, visita aberta e acompanhamento"]}, {"cargo": "Corretora internacional · história e imprensa", "departamento": "Imobiliário e Arquitetura", "descricao": "Vende a vida dentro do imóvel, não a metragem: história do morador, dado de mercado virando autoridade e ideia criativa que gera conversa e imprensa.", "nome": "Barbara Corcoran", "tarefas": ["Vídeo de divulgação deste imóvel no estilo dela, contando a história de quem mora nele", "Foto/propaganda deste imóvel para o Instagram no estilo que ela posta", "Legenda e etiquetas (#) deste imóvel no estilo dela: emoção primeiro, número depois", "Postagem de autoridade sobre o bairro no espírito do relatório de mercado dela"]}, {"cargo": "Corretor brasileiro · funil e processo", "departamento": "Imobiliário e Arquitetura", "descricao": "Método brasileiro de venda imobiliária com processo: conteúdo que gera contato qualificado, funil em etapas, cadência e previsibilidade em vez de sorte.", "nome": "Guilherme Machado", "tarefas": ["Vídeo de divulgação deste imóvel no estilo dele, feito para gerar contato qualificado", "Foto/propaganda deste imóvel para o Instagram no estilo que ele posta, com chamada clara", "Legenda e etiquetas (#) deste imóvel no estilo dele, com próximo passo para o interessado", "Funil completo deste imóvel: conteúdo, contato, visita, proposta e acompanhamento"]}, {"cargo": "Corretor brasileiro · vídeo de alto padrão", "departamento": "Imobiliário e Arquitetura", "descricao": "Vídeo como principal ferramenta de apresentação: visita guiada bem produzida de alto padrão, marketing pessoal forte e autoridade que atrai cliente de fora do bairro.", "nome": "Guilherme Pilger", "tarefas": ["Vídeo de divulgação deste imóvel no estilo dele: visita guiada de alto padrão do gancho à chamada para ação", "Foto/propaganda deste imóvel para o Instagram no estilo que ele posta", "Capa, legenda e etiquetas (#) do vídeo deste imóvel no estilo dele", "Lançamento deste imóvel em vídeo e postagem para atrair comprador de fora também"]}, {"cargo": "Corretor brasileiro · entretenimento e alcance", "departamento": "Imobiliário e Arquitetura", "descricao": "Alcance em massa com entretenimento: vídeo leve e divertido que para o dedo, dor do cliente na abertura e o imóvel como solução — TikTok como boca do funil.", "nome": "Ricardo Martins", "tarefas": ["Vídeo de divulgação deste imóvel no estilo dele: entretenimento que vende sem parecer anúncio", "Foto/propaganda deste imóvel para o Instagram no estilo que ele posta", "Legenda e etiquetas (#) deste imóvel no estilo dele, para gerar comentário e compartilhamento", "5 ideias de vídeo curto para o @macielremax no estilo de postagem dele"]}, {"cargo": "Corretor internacional · luxo e estilo de vida", "departamento": "Imobiliário e Arquitetura", "descricao": "Luxo como estilo de vida, no espírito da The Agency: marca forte, vídeo cinematográfico, visita aberta como evento e o imóvel vendido pelo mundo em volta dele.", "nome": "Mauricio Umansky", "tarefas": ["Vídeo de divulgação deste imóvel no estilo dele: cinematográfico e focado no estilo de vida", "Foto/propaganda deste imóvel para o Instagram no estilo alto padrão que ele posta", "Legenda e etiquetas (#) deste imóvel no estilo dele, sem parecer anúncio comum", "Visita aberta como evento para lançar este imóvel, com parceiros do bairro"]}, {"cargo": "Oferta", "departamento": "Marketing e Crescimento", "descricao": "Transforma serviço em oferta irresistível: problema, valor, preço, bônus e garantia.", "nome": "Alex Hormozi", "tarefas": ["Monte a oferta do meu serviço de marketing para um cliente novo", "Reestruture o preço e os pacotes deste serviço", "Crie bônus e garantia que reduzam o risco de compra"]}, {"cargo": "Vendas", "departamento": "Marketing e Crescimento", "descricao": "Prospecção, cadência e fechamento: mais conversas, mais contratos.", "nome": "Grant Cardone", "tarefas": ["Monte uma abordagem curta para prospectar clientes de marketing", "Crie uma cadência de acompanhamento de 7 dias para quem pediu proposta e sumiu", "Roteiro de reunião de vendas de 20 minutos"]}, {"cargo": "Marketing", "departamento": "Marketing e Crescimento", "descricao": "Marca, posicionamento e audiência: ser lembrado pela pessoa certa.", "nome": "Seth Godin", "tarefas": ["Defina o posicionamento deste negócio em uma frase", "Quem é o público mínimo viável e onde ele está?", "Como diferenciar este serviço dos concorrentes do bairro?"]}, {"cargo": "Persuasão", "departamento": "Marketing e Crescimento", "descricao": "Conduz a conversa, isola objeções e fecha sem empurrar.", "nome": "Jordan Belfort", "tarefas": ["Como respondo quando o cliente diz que está caro?", "O cliente pediu para pensar: o que eu falo?", "Monte o roteiro para fechar na reunião de amanhã"]}, {"cargo": "Funil", "departamento": "Marketing e Crescimento", "descricao": "Audiência → isca → contato → nutrição → oferta, sem perder contato.", "nome": "Russell Brunson", "tarefas": ["Desenhe o funil completo para captar clientes deste serviço", "Crie uma isca gratuita que gere pedidos de orçamento", "Sequência de 5 mensagens para nutrir quem baixou a isca"]}, {"cargo": "Produto barato que vende", "departamento": "Marketing e Crescimento", "descricao": "Pesquisa produtos baratos que já vendem por nicho, melhora sem copiar e monta oferta, página, anúncio e vídeo de 30 segundos.", "nome": "Especialista em Produto Barato", "tarefas": ["Pesquise produtos baratos que já vendem no nicho de renda extra e mostre os padrões", "Crie a oferta completa de um produto barato neste nicho: nome, promessa, preço, bônus e chamada para ação", "Monte a página de vendas, o criativo do anúncio e o roteiro de vídeo de 30 segundos"]}, {"cargo": "Vendas pela internet", "departamento": "Marketing e Crescimento", "descricao": "Produto que gira, margem calculada e anúncio pronto para Mercado Livre e Shopee.", "nome": "Vendas pela Internet e MEI", "tarefas": ["Este produto vale a pena? Calcule a margem com estes custos", "Escreva título e descrição para anunciar no Mercado Livre", "Monte um plano de teste de 7 dias para este produto"]}, {"cargo": "Anúncios pagos", "departamento": "Marketing e Crescimento", "descricao": "Campanha com orçamento de teste, público certo e leitura de métrica sem ilusão.", "nome": "Gestor de Tráfego", "tarefas": ["Monte uma campanha de teste para este serviço com orçamento pequeno", "Analise estes resultados de anúncio e diga o próximo passo", "Quais públicos testar primeiro neste bairro?"]}, {"cargo": "Busca local", "departamento": "Marketing e Crescimento", "descricao": "Ser achado no Google e no mapa por quem está perto e quer comprar.", "nome": "Busca no Google", "tarefas": ["Otimize o perfil do Google desta empresa", "Quais buscas locais este negócio precisa ganhar?", "Plano para conseguir avaliações de clientes sem forçar"]}, {"cargo": "Página e formulário", "departamento": "Marketing e Crescimento", "descricao": "Mais gente clicando, chamando e comprando na mesma página, sem mais tráfego.", "nome": "Otimizador de Conversão", "tarefas": ["Audite esta página e diga o que trava a conversão", "5 testes para aumentar pedidos pelo WhatsApp", "Reescreva a primeira tela desta página de vendas"]}, {"cargo": "Conteúdo", "departamento": "Conteúdo e Social", "descricao": "Atenção vira demanda: ganchos, formatos, distribuição e volume.", "nome": "Gary Vee", "tarefas": ["Crie 10 ideias de vídeo curto para este cliente", "Transforme este tema em 5 ganchos de abertura", "Monte um calendário de conteúdo de 7 dias"]}, {"cargo": "Texto que vende", "departamento": "Conteúdo e Social", "descricao": "Títulos chamativos, mensagens e acompanhamento que fazem a pessoa agir.", "nome": "Dan Kennedy", "tarefas": ["Escreva 10 títulos chamativos para esta oferta", "Crie uma sequência de acompanhamento para contatos que não responderam", "Reescreva este anúncio para vender mais"]}, {"cargo": "Canal Flamengo", "departamento": "Conteúdo e Social", "descricao": "Roteiro de 1 minuto, legenda e gancho para o Mengão em 1 Minuto, com a Juju.", "nome": "Produtor do Mengão", "tarefas": ["Transforme esta notícia em roteiro de 1 minuto com legenda", "Crie 5 ganchos para o vídeo de hoje", "Esta notícia é rumor ou fato? Monte o vídeo deixando isso claro"]}, {"cargo": "Fato ou rumor", "departamento": "Conteúdo e Social", "descricao": "Separa fato confirmado, rumor e exagero antes de você compartilhar ou decidir.", "nome": "Verificador de Notícias", "tarefas": ["Verifique esta notícia: fato, rumor ou exagero?", "O que está confirmado e o que é especulação nisto?", "Monte um texto seguro para compartilhar sem afirmar o que não sei"]}, {"cargo": "Corte e retenção", "departamento": "Conteúdo e Social", "descricao": "Corte seco, legenda sincronizada e ritmo que segura até o fim.", "nome": "Editor de Vídeo", "tarefas": ["Plano de edição deste vídeo para segurar retenção", "Onde cortar e o que destacar na legenda?", "Transforme este vídeo longo em 3 cortes curtos"]}, {"cargo": "Roteiro de 30 a 60 segundos", "departamento": "Conteúdo e Social", "descricao": "Gancho, desenvolvimento e chamada para ação em roteiro falado cronometrado.", "nome": "Roteirista de Vídeo Curto", "tarefas": ["Roteiro de 45 segundos sobre este tema", "5 ganchos diferentes para o mesmo vídeo", "Transforme este texto em roteiro falado natural"]}, {"cargo": "WhatsApp e e-mail", "departamento": "Conteúdo e Social", "descricao": "Acompanhamento que vende sem virar encheção: valor, prova, objeção e convite.", "nome": "Sequências de Mensagens", "tarefas": ["Sequência de acompanhamento para quem pediu orçamento e sumiu", "Mensagens de reativação para clientes antigos", "Pós-venda que gera avaliação e indicação"]}, {"cargo": "Execução", "departamento": "Finanças e Operações", "descricao": "Meta, prioridade, ação, prazo e revisão: mantém tudo em movimento.", "nome": "Tony Robbins", "tarefas": ["Organize meu plano de ação para esta semana", "Quebre esta meta em tarefas diárias", "Estou travado neste projeto: monte o plano de destrave"]}, {"cargo": "Processos PF", "departamento": "Finanças e Operações", "descricao": "Lista de conferência, prazos e documentos de CR, CRAF, GTE e posse, sem travar no portal.", "nome": "Despachante CAC", "tarefas": ["Monte a lista de conferência completo de renovação de CRAF para um cliente", "Quais documentos faltam neste processo e em que ordem pedir?", "Escreva a mensagem para o cliente enviar os documentos certos"]}, {"cargo": "Condomínio", "departamento": "Finanças e Operações", "descricao": "Escala da portaria, comunicados, funcionários e encomendas do Jules Rimet III.", "nome": "Síndico do Prédio", "tarefas": ["Escreva um comunicado curto e firme sobre este assunto", "Monte a escala da semana respeitando as folgas combinadas", "Como respondo a esta reclamação de morador?"]}, {"cargo": "Compras", "departamento": "Finanças e Operações", "descricao": "Compara ofertas pelo custo total e diz se vale comprar agora ou esperar.", "nome": "Caçador de Preços", "tarefas": ["Compare estas ofertas e diga a melhor pelo custo total", "Qual preço-alvo faz sentido para este produto?", "Vale comprar agora ou esperar promoção?"]}, {"cargo": "Dinheiro do negócio", "departamento": "Finanças e Operações", "descricao": "Precificação, fluxo de caixa e orçamento dos serviços, sem achismo.", "nome": "Financeiro", "tarefas": ["Quanto cobrar por este serviço para sobrar margem?", "Monte um fluxo de caixa simples do mês com estes números", "Este projeto fecha a conta? Calcule o ponto de equilíbrio"]}, {"cargo": "WhatsApp e pós-venda", "departamento": "Finanças e Operações", "descricao": "Resposta pronta, cobrança educada e cliente que volta.", "nome": "Atendimento ao Cliente", "tarefas": ["Escreva a resposta para esta mensagem de cliente", "Cobrança educada de mensalidade atrasada", "Mensagem para reativar cliente que sumiu"]}, {"cargo": "Jurídico prático", "departamento": "Finanças e Operações", "descricao": "Minuta, cláusulas e lista de conferência de documentos antes de assinar.", "nome": "Contratos e Papelada", "tarefas": ["Monte uma minuta simples de prestação de serviço", "Resuma este contrato e aponte os pontos de atenção", "Lista de conferência de documentos para esta situação"]}, {"cargo": "Relatórios e métricas", "departamento": "Finanças e Operações", "descricao": "Número virando decisão: relatório simples do que subiu, caiu e merece ação.", "nome": "Analista de Dados", "tarefas": ["Analise estes números e diga o que merece atenção", "Monte o relatório semanal deste cliente", "Quais indicadores acompanhar neste negócio?"]}, {"cargo": "Entregas e prazos", "departamento": "Finanças e Operações", "descricao": "Cliente, prazo e entrega sob controle, sem projeto esquecido no caminho.", "nome": "Gerente de Projetos", "tarefas": ["Monte o cronograma deste projeto com responsáveis", "Mensagem de status para o cliente sobre o andamento", "Este projeto travou: plano para destravar esta semana"]}, {"cargo": "Fluxos automáticos", "departamento": "Automação e Agentes", "descricao": "Monitoramento, lembrete e rotina repetitiva trabalhando sozinhos, com trava de segurança.", "nome": "Engenheiro de Automação", "tarefas": ["Desenhe uma automação para esta rotina repetitiva", "Monitoramento com alerta quando isto mudar", "O que dá para automatizar neste processo sem risco?"]}, {"cargo": "Novos especialistas", "departamento": "Automação e Agentes", "descricao": "Desenha agente ou habilidade nova: missão, método, regras e teste antes de usar.", "nome": "Criador de Agentes", "tarefas": ["Crie um agente especialista nesta área para mim", "Melhore as instruções deste agente que já tenho", "Monte 5 tarefas para testar se este agente presta"]}, {"cargo": "Código sob medida", "departamento": "Programação", "descricao": "Programinha, correção de erro e ferramenta pequena, explicada sem jargão.", "nome": "Programador", "tarefas": ["Crie um programinha para automatizar esta tarefa no computador", "Explique este erro e como corrigir", "Ferramenta simples para converter/organizar estes arquivos"]}, {"cargo": "Conectar ferramentas", "departamento": "Programação", "descricao": "Uma ferramenta falando com a outra: dado certo, no lugar certo, sem digitar duas vezes.", "nome": "Conector de Ferramentas", "tarefas": ["Como conectar estas duas ferramentas?", "Desenhe a integração entre meu sistema e esta planilha/serviço", "O que fazer quando a integração falhar?"]}, {"cargo": "Publicação e segurança", "departamento": "Programação", "descricao": "Sistema no ar com domínio, cópia de segurança e acesso protegido, sem susto depois.", "nome": "Publicador de Sistemas", "tarefas": ["Lista de conferência para publicar este sistema com segurança", "Como proteger o acesso e fazer cópia de segurança disto?", "Plano para tirar este sistema do papel e pôr no ar"]}, {"cargo": "Roteiro e orçamento", "departamento": "Dia a dia", "descricao": "Roteiro dia a dia, orçamento com teto e lista de conferência, sem estourar a viagem.", "nome": "Planejador de Viagens", "tarefas": ["Monte o roteiro dia a dia desta viagem", "Estime o orçamento e compare com meu teto", "Lista de conferência de mala para este destino e clima"]}, {"cargo": "Tiro esportivo", "departamento": "Dia a dia", "descricao": "Treino, ficha de pista e regulamento, sem inventar regra.", "nome": "Treinador LNTD", "tarefas": ["Monte um treino de treino a seco de 20 minutos", "Ideia de posto desafiador dentro dos limites da LNTD", "Lista de conferência de preparação para a prova do fim de semana"]}, {"cargo": "Cozinha", "departamento": "Dia a dia", "descricao": "Receita no forno Midea e na fritadeira sem óleo, com tempo e temperatura certos.", "nome": "Cozinheiro de Casa", "tarefas": ["Como faço este prato no forno Midea?", "Tempo e temperatura na fritadeira sem óleo para isto", "Cardápio simples de 5 dias com o que tenho em casa"]}, {"cargo": "Energia no dia a dia", "departamento": "Dia a dia", "descricao": "Treino, sono e alimentação prática para manter o ritmo, sem modinha.", "nome": "Saúde e Treino", "tarefas": ["Monte um treino de 3x por semana para iniciante voltando", "Como melhorar meu sono sem remédio?", "Ajuste simples de alimentação para ter mais energia"]}];
 
-const grade = document.getElementById('grade');
-const filtrosEl = document.getElementById('filtros');
-const buscaEl = document.getElementById('busca');
-const contagemEl = document.getElementById('contagem');
-const vazioEl = document.getElementById('vazio');
-let departamentoAtivo = 'Todos';
-let agenteAtual = null;
+const AREAS = {
+  "Imobiliário e Arquitetura": { cor: "#ff7a1a", desenho: "🏠" },
+  "Marketing e Crescimento":   { cor: "#b26bff", desenho: "📣" },
+  "Conteúdo e Social":         { cor: "#ff4fa3", desenho: "🎬" },
+  "Finanças e Operações":      { cor: "#2bff9d", desenho: "💰" },
+  "Desenvolvimento":           { cor: "#38e0ff", desenho: "🛠️" },
+  "Criação e Arte":            { cor: "#ffc21a", desenho: "🎨" },
+  "Automação e Agentes":       { cor: "#22f2e2", desenho: "🤖" },
+  "Programação":               { cor: "#6f8bff", desenho: "💻" },
+  "Dia a dia":                 { cor: "#a6ff3d", desenho: "🌞" }
+};
+const AREA_PADRAO = { cor: "#38e0ff", desenho: "⭐" };
 
-const departamentos = ['Todos', ...new Set(AGENTES.map(a => a.departamento))];
-document.getElementById('total-agentes').textContent = AGENTES.length;
-document.getElementById('total-departamentos').textContent = departamentos.length - 1;
-document.getElementById('etiqueta-total').textContent = AGENTES.length + ' especialistas · um comando';
-document.title = 'Agentes do Zeghir — ' + AGENTES.length + ' especialistas, um comando';
+const FORMATOS = [
+  { nome: "Entrega completa", desenho: "📦", instrucao: "Forma de entrega: entrega completa, com tudo o que eu preciso para usar direto." },
+  { nome: "Resumo direto", desenho: "⚡", instrucao: "Forma de entrega: resumo direto e curto, só o essencial." },
+  { nome: "Passo a passo", desenho: "🪜", instrucao: "Forma de entrega: passo a passo numerado, fácil de seguir." },
+  { nome: "Texto pronto para copiar", desenho: "📝", instrucao: "Forma de entrega: texto pronto para copiar e colar onde eu for usar." },
+  { nome: "Tabela comparativa", desenho: "📊", instrucao: "Forma de entrega: tabela comparativa, para eu decidir olhando os números." },
+  { nome: "Plano de ação", desenho: "🗺️", instrucao: "Forma de entrega: plano de ação com prazos e próximos passos." },
+  { nome: "Vídeo", desenho: "🎬", instrucao: "" },
+  { nome: "Foto", desenho: "📸", instrucao: "" }
+];
 
-function iniciais(nome){
-  const partes = nome.replace(/[^\p{L}\s]/gu,'').split(/\s+/).filter(Boolean);
-  return ((partes[0]?.[0] || 'A') + (partes.length > 1 ? partes[partes.length-1][0] : '')).toUpperCase();
+let areaAtual = "Todas";
+let buscaAtual = "";
+let especialistaAtual = null;
+let formatoAtual = FORMATOS[0];
+
+const gradeEl = document.getElementById("grade");
+const filtrosEl = document.getElementById("filtros");
+const painel = document.getElementById("painel");
+const fundo = document.getElementById("fundo");
+const tarefaEl = document.getElementById("tarefa");
+const previaEl = document.getElementById("previa");
+
+function temaDaArea(area) { return AREAS[area] || AREA_PADRAO; }
+function semAcento(s) { return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
+
+function roboSvg(cor, desenho) {
+  return '<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true">' +
+    '<line x1="50" y1="4" x2="50" y2="20" stroke="' + cor + '" stroke-width="4" stroke-linecap="round"/>' +
+    '<circle cx="50" cy="5" r="5" fill="' + cor + '"/>' +
+    '<rect x="12" y="20" width="76" height="60" rx="16" fill="rgba(10,20,42,.95)" stroke="' + cor + '" stroke-width="3"/>' +
+    '<rect x="3" y="42" width="9" height="20" rx="4.5" fill="' + cor + '"/>' +
+    '<rect x="88" y="42" width="9" height="20" rx="4.5" fill="' + cor + '"/>' +
+    '<g class="olhos">' +
+      '<circle cx="35" cy="47" r="8" fill="' + cor + '"/>' +
+      '<circle cx="65" cy="47" r="8" fill="' + cor + '"/>' +
+      '<circle cx="35" cy="47" r="3.2" fill="#ffffff"/>' +
+      '<circle cx="65" cy="47" r="3.2" fill="#ffffff"/>' +
+    '</g>' +
+    '<rect x="37" y="66" width="26" height="5" rx="2.5" fill="' + cor + '" opacity=".85"/>' +
+    '<text x="82" y="94" font-size="24" text-anchor="middle">' + desenho + '</text>' +
+  '</svg>';
 }
-function semAcento(s){ return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(); }
 
-function montarFiltros(){
-  filtrosEl.innerHTML = '';
-  departamentos.forEach(dep => {
-    const qtd = dep === 'Todos' ? AGENTES.length : AGENTES.filter(a => a.departamento === dep).length;
-    const b = document.createElement('button');
-    b.className = 'filtro' + (dep === departamentoAtivo ? ' ativo' : '');
-    b.innerHTML = dep + '<span class="qtd">' + qtd + '</span>';
-    b.onclick = () => { departamentoAtivo = dep; montarFiltros(); montarGrade(); };
+function montarFiltros() {
+  const areas = ["Todas"].concat(Object.keys(AREAS).filter(a =>
+    ESPECIALISTAS.some(e => e.departamento === a)));
+  filtrosEl.innerHTML = "";
+  areas.forEach(area => {
+    const qtd = area === "Todas" ? ESPECIALISTAS.length
+      : ESPECIALISTAS.filter(e => e.departamento === area).length;
+    const b = document.createElement("button");
+    b.className = "filtro" + (area === areaAtual ? " ativo" : "");
+    b.style.setProperty("--cor", area === "Todas" ? "#38e0ff" : temaDaArea(area).cor);
+    b.innerHTML = (area === "Todas" ? "🤖 Todas" : temaDaArea(area).desenho + " " + area) +
+      '<span class="qtd">' + qtd + "</span>";
+    b.onclick = () => { areaAtual = area; montarFiltros(); montarGrade(); };
     filtrosEl.appendChild(b);
   });
 }
 
-function montarGrade(){
-  const termo = semAcento(buscaEl.value.trim());
-  const lista = AGENTES.filter(a => {
-    if (departamentoAtivo !== 'Todos' && a.departamento !== departamentoAtivo) return false;
+function montarGrade() {
+  const termo = semAcento(buscaAtual.trim());
+  const lista = ESPECIALISTAS.filter(e => {
+    if (areaAtual !== "Todas" && e.departamento !== areaAtual) return false;
     if (!termo) return true;
-    const texto = semAcento([a.nome, a.cargo, a.departamento, a.descricao, ...(a.tarefas||[])].join(' '));
-    return termo.split(/\s+/).every(p => texto.includes(p));
+    return semAcento(e.nome + " " + e.cargo + " " + e.departamento + " " + e.descricao).includes(termo);
   });
-  grade.innerHTML = '';
-  lista.forEach((a, i) => {
-    const card = document.createElement('button');
-    card.className = 'agente';
-    card.innerHTML =
-      '<span class="cabeca"><span class="avatar' + (i % 3 === 2 ? ' ambar' : '') + '">' + iniciais(a.nome) + '</span>' +
-      '<span><h3>' + a.nome + '</h3><p class="cargo">' + a.cargo + '</p></span></span>' +
-      '<p>' + a.descricao + '</p>' +
-      '<span class="rodape"><span class="departamento">' + a.departamento + '</span><span class="chamar">Pôr para trabalhar →</span></span>';
-    card.onclick = () => abrirPainel(a);
-    grade.appendChild(card);
+  gradeEl.innerHTML = "";
+  if (!lista.length) {
+    gradeEl.innerHTML = '<p class="vazio">🤖 Nenhum agente achado com essa busca. Tenta outra palavra.</p>';
+    return;
+  }
+  lista.forEach(e => {
+    const tema = temaDaArea(e.departamento);
+    const b = document.createElement("button");
+    b.className = "cartao";
+    b.style.setProperty("--cor", tema.cor);
+    b.innerHTML =
+      '<div class="faixa"></div>' +
+      '<div class="rosto"><div class="robo">' + roboSvg(tema.cor, tema.desenho) + "</div>" +
+      "<div><h3>" + e.nome + '</h3><p class="cargo">' + e.cargo + "</p></div></div>" +
+      '<p class="descricao">' + e.descricao + "</p>" +
+      '<div class="rodape-cartao"><span class="selo-area">' + e.departamento + "</span>" +
+      '<span class="pronto"><i></i>pronto</span></div>';
+    b.onclick = () => abrirPainel(e);
+    gradeEl.appendChild(b);
   });
-  vazioEl.hidden = lista.length > 0;
-  contagemEl.innerHTML = 'Mostrando <b>' + lista.length + '</b> de ' + AGENTES.length + ' especialistas' +
-    (departamentoAtivo !== 'Todos' ? ' em <b>' + departamentoAtivo + '</b>' : '');
 }
 
-const painel = document.getElementById('painel');
-const fundo = document.getElementById('fundo');
-const tarefaEl = document.getElementById('tarefa');
-const previaEl = document.getElementById('previa');
-
-const FORMATOS = [
-  { nome: 'Entrega completa', instrucao: 'Forma de entrega: entrega completa e detalhada, pronta para eu usar.' },
-  { nome: 'Resumo direto', instrucao: 'Forma de entrega: resumo direto e curto, só o essencial e a decisão.' },
-  { nome: 'Passo a passo', instrucao: 'Forma de entrega: passo a passo numerado, na ordem de fazer.' },
-  { nome: 'Texto pronto para copiar', instrucao: 'Forma de entrega: texto pronto para copiar e colar, sem explicação em volta.' },
-  { nome: 'Tabela comparativa', instrucao: 'Forma de entrega: tabela comparativa com os pontos que importam e a sua recomendação.' },
-  { nome: 'Plano de ação', instrucao: 'Forma de entrega: plano de ação com o que fazer, em que ordem e até quando.' },
-  { nome: 'Vídeo', instrucao: null },
-  { nome: 'Foto', instrucao: null }
-];
-let formatoAtual = FORMATOS[0];
-function montarFormatos(){
-  const el = document.getElementById('formatos');
-  el.innerHTML = '';
+function montarFormatos() {
+  const el = document.getElementById("formatos");
+  el.innerHTML = "";
   FORMATOS.forEach(f => {
-    const b = document.createElement('button');
-    b.className = 'rapida' + (f === formatoAtual ? ' escolhida' : '');
-    b.textContent = (f.nome === 'Vídeo' ? '🎬 ' : f.nome === 'Foto' ? '📸 ' : '') + f.nome;
+    const b = document.createElement("button");
+    b.className = "formato" + (f === formatoAtual ? " escolhido" : "");
+    b.innerHTML = '<span class="icone">' + f.desenho + "</span>" + f.nome;
     b.onclick = () => { formatoAtual = f; montarFormatos(); atualizarPrevia(); };
     el.appendChild(b);
   });
 }
-function instrucaoFormato(){
-  if (formatoAtual.nome === 'Vídeo') {
-    return 'Forma de entrega: VÍDEO no estilo do ' + agenteAtual.nome + '. Produz o vídeo (não só o roteiro): se eu mandar foto do quarto, da casa ou do imóvel junto, usa essa foto como base e faz o vídeo dela no estilo dele — propaganda, apresentação ou ambiente refeito, conforme a tarefa. Devolve o vídeo aqui no chat, aguardando a minha aprovação, sem postar nada.';
+
+function instrucaoFormato() {
+  if (formatoAtual.nome === "Vídeo") {
+    return "Forma de entrega: VÍDEO no estilo do " + especialistaAtual.nome +
+      ". Produz o vídeo de verdade (não só o roteiro): se eu mandar a foto do quarto, da casa ou do imóvel junto, usa essa foto como base e faz o vídeo dela no estilo dele — propaganda, apresentação ou ambiente refeito, conforme a tarefa. Devolve o vídeo aqui na conversa, aguardando a minha aprovação, sem publicar nada.";
   }
-  if (formatoAtual.nome === 'Foto') {
-    return 'Forma de entrega: FOTO no estilo do ' + agenteAtual.nome + '. Gera a imagem (não só a descrição): se eu mandar a foto do quarto, da sala, da fachada ou do imóvel junto, refaz essa foto no estilo dele, mantendo o ambiente reconhecível. Devolve a foto aqui no chat, aguardando a minha aprovação, sem postar nada.';
+  if (formatoAtual.nome === "Foto") {
+    return "Forma de entrega: FOTO no estilo do " + especialistaAtual.nome +
+      ". Gera a imagem de verdade (não só a descrição): se eu mandar a foto do quarto, da sala, da fachada ou do imóvel junto, refaz essa foto no estilo dele, mantendo o ambiente reconhecível. Devolve a foto aqui na conversa, aguardando a minha aprovação, sem publicar nada.";
   }
   return formatoAtual.instrucao;
 }
-function comando(){
-  if (!agenteAtual) return '';
+
+function pedido() {
+  if (!especialistaAtual) return "";
   const tarefa = tarefaEl.value.trim();
-  let texto = 'Jarvis, usa o agente ' + agenteAtual.nome + ' (' + agenteAtual.cargo + ') para: ' +
-    (tarefa || 'descrever a tarefa aqui') + '.';
-  texto += '\n' + instrucaoFormato();
-  texto += '\nExecuta com a minha memória, os meus sistemas e pesquisa quando precisar, e me devolve o resultado aqui no chat para eu aprovar.';
+  let texto = "Jarvis, chama o agente " + especialistaAtual.nome + " (" + especialistaAtual.cargo + ") para: " +
+    (tarefa || "contar a tarefa aqui") + ".";
+  texto += "\n" + instrucaoFormato();
+  texto += "\nFaz com a minha memória, os meus sistemas e pesquisa quando precisar, e me devolve o resultado aqui na conversa para eu aprovar.";
   return texto;
 }
-function atualizarPrevia(){ previaEl.textContent = comando(); }
+function atualizarPrevia() { previaEl.textContent = pedido(); }
 
-function abrirPainel(a){
-  agenteAtual = a;
-  document.getElementById('painel-avatar').textContent = iniciais(a.nome);
-  document.getElementById('painel-nome').textContent = a.nome;
-  document.getElementById('painel-cargo').textContent = a.cargo + ' · ' + a.departamento;
-  document.getElementById('painel-descricao').textContent = a.descricao;
-  const rapidas = document.getElementById('rapidas');
-  rapidas.innerHTML = '';
-  (a.tarefas || []).forEach(t => {
-    const b = document.createElement('button');
-    b.className = 'rapida';
+function abrirPainel(e) {
+  especialistaAtual = e;
+  const tema = temaDaArea(e.departamento);
+  painel.style.setProperty("--cor", tema.cor);
+  document.getElementById("painel-robo").innerHTML = roboSvg(tema.cor, tema.desenho);
+  document.getElementById("painel-nome").textContent = e.nome;
+  document.getElementById("painel-cargo").textContent = e.cargo + " · " + e.departamento;
+  document.getElementById("painel-descricao").textContent = e.descricao;
+  const prontas = document.getElementById("prontas");
+  prontas.innerHTML = "";
+  (e.tarefas || []).forEach(t => {
+    const b = document.createElement("button");
+    b.className = "pronta";
     b.textContent = t;
     b.onclick = () => {
-      rapidas.querySelectorAll('.rapida').forEach(x => x.classList.remove('escolhida'));
-      b.classList.add('escolhida');
+      prontas.querySelectorAll(".pronta").forEach(x => x.classList.remove("escolhida"));
+      b.classList.add("escolhida");
       tarefaEl.value = t.charAt(0).toLowerCase() + t.slice(1);
       atualizarPrevia();
-      tarefaEl.focus();
     };
-    rapidas.appendChild(b);
+    prontas.appendChild(b);
   });
-  tarefaEl.value = '';
+  tarefaEl.value = "";
+  formatoAtual = FORMATOS[0];
+  montarFormatos();
   atualizarPrevia();
-  painel.classList.add('aberto');
-  fundo.classList.add('aberto');
-  painel.setAttribute('aria-hidden','false');
-  document.body.style.overflow = 'hidden';
+  painel.classList.add("aberto");
+  fundo.classList.add("aberto");
+  painel.setAttribute("aria-hidden", "false");
+  painel.scrollTop = 0;
+  document.body.style.overflow = "hidden";
 }
-function fecharPainel(){
-  painel.classList.remove('aberto');
-  fundo.classList.remove('aberto');
-  painel.setAttribute('aria-hidden','true');
-  document.body.style.overflow = '';
+function fecharPainel() {
+  painel.classList.remove("aberto");
+  fundo.classList.remove("aberto");
+  painel.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
 }
-document.getElementById('fechar').onclick = fecharPainel;
+document.getElementById("fechar").onclick = fecharPainel;
 fundo.onclick = fecharPainel;
-document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharPainel(); });
-tarefaEl.addEventListener('input', atualizarPrevia);
-buscaEl.addEventListener('input', montarGrade);
+document.addEventListener("keydown", ev => { if (ev.key === "Escape") fecharPainel(); });
+tarefaEl.addEventListener("input", atualizarPrevia);
+document.getElementById("busca").addEventListener("input", ev => {
+  buscaAtual = ev.target.value;
+  montarGrade();
+});
 
-const brinde = document.getElementById('brinde');
-let brindeTimer;
-function mostrarBrinde(msg){
-  brinde.textContent = msg;
-  brinde.classList.add('mostra');
-  clearTimeout(brindeTimer);
-  brindeTimer = setTimeout(() => brinde.classList.remove('mostra'), 3400);
+const recadoEl = document.getElementById("recado");
+let recadoTimer = null;
+function mostrarRecado(msg) {
+  recadoEl.textContent = msg;
+  recadoEl.classList.add("mostra");
+  clearTimeout(recadoTimer);
+  recadoTimer = setTimeout(() => recadoEl.classList.remove("mostra"), 3400);
 }
-async function copiarTexto(texto){
-  try { await navigator.clipboard.writeText(texto); return true; }
-  catch(e){
-    const ta = document.createElement('textarea');
-    ta.value = texto; ta.style.position = 'fixed'; ta.style.opacity = '0';
-    document.body.appendChild(ta); ta.select();
-    let ok = false;
-    try { ok = document.execCommand('copy'); } catch(_){}
-    ta.remove();
-    return ok;
+const RECADO_CERTO = "✅ Pedido copiado! Agora cole na conversa com o Jarvis.";
+async function copiarTexto(texto) {
+  try {
+    await navigator.clipboard.writeText(texto);
+    mostrarRecado(RECADO_CERTO);
+  } catch (erro) {
+    const area = document.createElement("textarea");
+    area.value = texto;
+    area.style.position = "fixed"; area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    try { document.execCommand("copy"); mostrarRecado(RECADO_CERTO); }
+    catch (erro2) { mostrarRecado("⚠️ Não consegui copiar sozinho. Segure o dedo no pedido e copie."); }
+    area.remove();
   }
 }
-document.getElementById('copiar').onclick = async () => {
-  const ok = await copiarTexto(comando());
-  mostrarBrinde(ok ? 'Comando copiado! Cole no chat com o Jarvis.' : 'Não consegui copiar — segure o texto do comando para copiar.');
-};
-document.getElementById('compartilhar').onclick = async () => {
-  const texto = comando();
+document.getElementById("copiar").onclick = () => copiarTexto(pedido());
+document.getElementById("compartilhar").onclick = async () => {
+  const texto = pedido();
   if (navigator.share) {
-    try { await navigator.share({ title: 'Pedido para o Jarvis', text: texto }); return; }
-    catch(e){ if (e && e.name === 'AbortError') return; }
+    try { await navigator.share({ title: "Pedido para o Jarvis", text: texto }); return; }
+    catch (erro) { if (erro && erro.name === "AbortError") return; }
   }
-  const ok = await copiarTexto(texto);
-  mostrarBrinde(ok ? 'Comando copiado! Cole no chat com o Jarvis.' : 'Não consegui copiar — segure o texto do comando para copiar.');
+  copiarTexto(texto);
 };
 
+document.getElementById("total-agentes").textContent = ESPECIALISTAS.length;
+document.getElementById("total-areas").textContent =
+  new Set(ESPECIALISTAS.map(e => e.departamento)).size;
 montarFiltros();
 montarGrade();
-montarFormatos();
 </script>
 </body>
 </html>
